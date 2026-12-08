@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>组织演示首页 · GitHub Pages</title>
+<meta name="description" content="这是一个用于验证 GitHub Pages 可访问性的演示首页。">
+<style>
+  :root{
+    --blue:#2563eb;
+    --blue-dark:#1e40af;
+    --blue-light:#eff6ff;
+    --ink:#0f172a;
+    --muted:#64748b;
+    --line:#e2e8f0;
+    --bg:#f8fafc;
+    --radius:16px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    color:var(--ink);
+    background:var(--bg);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;text-decoration:none}
+
+  .nav{
+    position:sticky;top:0;z-index:10;
+    backdrop-filter:blur(10px);
+    background:rgba(255,255,255,.82);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{
+    max-width:1080px;margin:0 auto;padding:14px 24px;
+    display:flex;align-items:center;justify-content:space-between;
+  }
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px}
+  .brand .dot{
+    width:24px;height:24px;border-radius:50%;
+    background:linear-gradient(135deg,var(--blue),#60a5fa);
+    box-shadow:0 4px 12px rgba(37,99,235,.35);
+  }
+  .nav-links{display:flex;gap:22px;font-size:14px;color:var(--muted)}
+  .nav-links a:hover{color:var(--blue)}
+  @media(max-width:640px){.nav-links{display:none}}
+
+  .hero{
+    max-width:1080px;margin:0 auto;padding:88px 24px 64px;
+    text-align:center;
+  }
+  .badge{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:6px 14px;border-radius:999px;
+    background:var(--blue-light);color:var(--blue-dark);
+    font-size:13px;font-weight:600;margin-bottom:26px;
+  }
+  .badge .pulse{
+    width:8px;height:8px;border-radius:50%;background:#22c55e;
+    box-shadow:0 0 0 0 rgba(34,197,94,.6);animation:pulse 2s infinite;
+  }
+  @keyframes pulse{
+    0%{box-shadow:0 0 0 0 rgba(34,197,94,.6)}
+    70%{box-shadow:0 0 0 8px rgba(34,197,94,0)}
+    100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}
+  }
+  .hero h1{
+    font-size:clamp(30px,5vw,52px);line-height:1.15;letter-spacing:-.02em;
+    font-weight:800;margin-bottom:20px;
+  }
+  .hero h1 .accent{
+    background:linear-gradient(120deg,var(--blue),#6366f1);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .hero p{
+    font-size:clamp(15px,2.4vw,19px);color:var(--muted);
+    max-width:640px;margin:0 auto 36px;
+  }
+  .cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:13px 26px;border-radius:12px;font-weight:600;font-size:15px;
+    transition:transform .15s ease,box-shadow .15s ease,background .15s ease;
+  }
+  .btn:hover{transform:translateY(-2px)}
+  .btn-primary{
+    background:var(--blue);color:#fff;
+    box-shadow:0 10px 24px rgba(37,99,235,.28);
+  }
+  .btn-primary:hover{background:var(--blue-dark)}
+  .btn-ghost{
+    background:#fff;color:var(--ink);
+    border:1px solid var(--line);box-shadow:0 4px 12px rgba(15,23,42,.05);
+  }
+
+  .section{max-width:1080px;margin:0 auto;padding:56px 24px}
+  .section-head{text-align:center;margin-bottom:40px}
+  .section-head h2{font-size:clamp(22px,3.4vw,30px);font-weight:800;margin-bottom:10px;letter-spacing:-.01em}
+  .section-head p{color:var(--muted);max-width:520px;margin:0 auto}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px}
+  .card{
+    background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+    padding:28px;transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;
+  }
+  .card:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(15,23,42,.08);border-color:#bfdbfe}
+  .card .ico{
+    width:46px;height:46px;border-radius:12px;
+    display:flex;align-items:center;justify-content:center;
+    background:var(--blue-light);color:var(--blue);font-size:22px;margin-bottom:18px;
+  }
+  .card h3{font-size:18px;font-weight:700;margin-bottom:8px}
+  .card p{color:var(--muted);font-size:14.5px}
+  .card code{background:#f1f5f9;padding:1px 6px;border-radius:6px;font-size:13px}
+
+  .status{max-width:1080px;margin:16px auto 0;padding:0 24px}
+  .status-box{
+    background:linear-gradient(120deg,#1e3a8a,#2563eb);
+    border-radius:var(--radius);color:#fff;padding:34px 36px;
+    display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;
+    box-shadow:0 20px 48px rgba(30,64,175,.28);
+  }
+  .status-box h3{font-size:20px;margin-bottom:6px}
+  .status-box p{opacity:.85;font-size:14.5px}
+  .status-code{
+    font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+    background:rgba(255,255,255,.14);padding:12px 18px;border-radius:10px;
+    font-size:13px;letter-spacing:.02em;
+  }
+
+  footer{
+    max-width:1080px;margin:24px auto 0;padding:34px 24px 56px;
+    border-top:1px solid var(--line);text-align:center;color:var(--muted);font-size:13.5px;
+  }
+  footer .links{display:flex;gap:20px;justify-content:center;margin-bottom:14px;flex-wrap:wrap}
+  footer .links a:hover{color:var(--blue)}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <div class="brand"><span class="dot"></span><span id="brandName">组织演示站</span></div>
+    <div class="nav-links">
+      <a href="#features">特性</a>
+      <a href="#status">状态</a>
+      <a href="#about">关于</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="badge"><span class="pulse"></span> GitHub Pages 已就绪</div>
+  <h1>这是你的 <span class="accent">组织域名演示首页</span></h1>
+  <p>本页面用于验证组织名下的 GitHub Pages 是否可正常访问。若你能看到这段文字，说明站点已经上线并可对外访问。</p>
+  <div class="cta">
+    <a class="btn btn-primary" id="repoBtn" href="#" target="_blank" rel="noopener">查看仓库</a>
+    <a class="btn btn-ghost" href="#features">了解详情 ↓</a>
+  </div>
+</header>
+
+<section class="section" id="features">
+  <div class="section-head">
+    <h2>演示页包含什么</h2>
+    <p>一个轻量、零依赖、可直接部署到 GitHub Pages 的静态首页。</p>
+  </div>
+  <div class="grid">
+    <div class="card">
+      <div class="ico">⚡</div>
+      <h3>零依赖</h3>
+      <p>单个 HTML 文件，内联 CSS 与 JS，无需构建、无需 CDN，加载即用。</p>
+    </div>
+    <div class="card">
+      <div class="ico">📱</div>
+      <h3>响应式</h3>
+      <p>自适应桌面与移动端，导航、卡片网格随屏幕宽度自动调整。</p>
+    </div>
+    <div class="card">
+      <div class="ico">🌐</div>
+      <h3>组织域名</h3>
+      <p>部署后可通过 <code>&lt;org&gt;.github.io</code> 直接访问，作为组织对外主页。</p>
+    </div>
+    <div class="card">
+      <div class="ico">🎨</div>
+      <h3>蓝色主题</h3>
+      <p>清爽的蓝色渐变风格，聚焦内容，适合作为正式演示页的起点。</p>
+    </div>
+    <div class="card">
+      <div class="ico">🔒</div>
+      <h3>纯静态</h3>
+      <p>不涉及数据库与后端，天然安全，适合快速验证 Pages 通路。</p>
+    </div>
+    <div class="card">
+      <div class="ico">✏️</div>
+      <h3>易修改</h3>
+      <p>页面文案与标题集中，稍作替换即可变成你组织的正式落地页。</p>
+    </div>
+  </div>
+</section>
+
+<section class="status" id="status">
+  <div class="status-box">
+    <div>
+      <h3>站点访问状态</h3>
+      <p id="statusText">正在检测当前页面是否通过 GitHub Pages 访问…</p>
+    </div>
+    <div class="status-code" id="hostInfo">host: 检测中</div>
+  </div>
+</section>
+
+<section class="section" id="about">
+  <div class="section-head">
+    <h2>关于本页</h2>
+    <p>这是一个由智能助手生成的演示首页模板，用于快速验证组织 GitHub Pages 的可访问性。</p>
+  </div>
+  <div class="grid">
+    <div class="card">
+      <div class="ico">1️⃣</div>
+      <h3>第一步 · 建仓库</h3>
+      <p>在组织下创建名为 <code>&lt;org&gt;.github.io</code> 的仓库（或任意仓库并开启 Pages）。</p>
+    </div>
+    <div class="card">
+      <div class="ico">2️⃣</div>
+      <h3>第二步 · 放首页</h3>
+      <p>把本 <code>index.html</code> 放到仓库根目录。</p>
+    </div>
+    <div class="card">
+      <div class="ico">3️⃣</div>
+      <h3>第三步 · 开 Pages</h3>
+      <p>在仓库 Settings → Pages 中选择 main 分支根目录，等待发布完成。</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="links">
+    <a href="#features">特性</a>
+    <a href="#status">状态</a>
+    <a href="#about">关于</a>
+    <a id="repoBtn2" href="#" target="_blank" rel="noopener">仓库</a>
+  </div>
+  <div id="footNote">© <span id="year"></span> 组织演示站 · 由 GitHub Pages 提供托管</div>
+</footer>
+
+<script>
+(function(){
+  var org = "naonaopaly"; // 组织
+  var host = location.hostname;
+  var isPages = /\.github\.io$/i.test(host);
+
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  var hostInfo = document.getElementById("hostInfo");
+  hostInfo.textContent = "host: " + (host || "本地预览");
+
+  var st = document.getElementById("statusText");
+  if (isPages) {
+    st.textContent = "✅ 当前已通过 GitHub Pages 访问，站点在线可访问（" + host + "）。";
+  } else if (host === "" || host === "localhost" || /^127\./.test(host)) {
+    st.textContent = "ℹ️ 当前为本地预览。部署到 GitHub Pages 后此处会自动显示在线状态。";
+  } else {
+    st.textContent = "ℹ️ 当前通过自定义域名访问：" + host + "。";
+  }
+
+  if (org) {
+    document.getElementById("brandName").textContent = org;
+    var repoUrl = "https://github.com/" + org;
+    document.getElementById("repoBtn").href = repoUrl;
+    document.getElementById("repoBtn2").href = repoUrl;
+    document.getElementById("footNote").textContent =
+      "© " + new Date().getFullYear() + " " + org + " · 由 GitHub Pages 提供托管";
+  }
+})();
+</script>
+</body>
+</html>
